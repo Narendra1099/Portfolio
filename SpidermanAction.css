@@ -1,0 +1,109 @@
+/* ================================
+   FLOATING SPIDER-MAN
+================================ */
+
+.spiderman-action-container {
+  position: fixed;
+  bottom: 120px;
+  right: 50px;
+
+  z-index: 30;
+  pointer-events: none;
+
+  /* Make sure there is NO rectangular background/border */
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+
+  animation: actionJump 4s ease-in-out infinite;
+}
+
+.spiderman-action-image {
+  width: 150px;
+  height: auto;
+  display: block;
+
+  /* Remove any rectangular styling */
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+
+  /* Glow follows Spider-Man's transparent shape */
+  filter:
+    drop-shadow(0 0 18px rgba(227, 25, 55, 0.65))
+    drop-shadow(0 0 12px rgba(0, 102, 204, 0.35));
+
+  animation: actionSpin 3s ease-in-out infinite;
+}
+
+
+/* ================================
+   FLOATING ANIMATION
+================================ */
+
+@keyframes actionJump {
+  0%, 100% {
+    transform: translateY(0) rotateZ(-5deg);
+  }
+
+  25% {
+    transform: translateY(-30px) rotateZ(0deg);
+  }
+
+  50% {
+    transform: translateY(-50px) rotateZ(5deg);
+  }
+
+  75% {
+    transform: translateY(-20px) rotateZ(0deg);
+  }
+}
+
+
+/* ================================
+   SPIDER-MAN MOVEMENT
+================================ */
+
+@keyframes actionSpin {
+  0%, 100% {
+    transform: scale(1) rotateZ(0deg);
+  }
+
+  50% {
+    transform: scale(1.05) rotateZ(-10deg);
+  }
+}
+
+
+/* ================================
+   TABLET / MOBILE
+================================ */
+
+@media (max-width: 768px) {
+  .spiderman-action-container {
+    bottom: 100px;
+    right: 30px;
+  }
+
+  .spiderman-action-image {
+    width: 120px;
+  }
+}
+
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 480px) {
+  .spiderman-action-container {
+    bottom: 80px;
+    right: 20px;
+  }
+
+  .spiderman-action-image {
+    width: 100px;
+  }
+}
